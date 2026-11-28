@@ -2,6 +2,7 @@ import { useState } from 'react';
 import AuthGate from './components/AuthGate';
 import Chat from './components/Chat';
 import { AccountInfo } from './types';
+import { useBrand, brandTitle } from './BrandContext';
 
 const PANEL_WIDTH = 380;
 const PANEL_HEIGHT = 560;
@@ -12,6 +13,7 @@ type PanelState =
   | { stage: 'chat'; customerType: 'existing'; account: AccountInfo; token: string };
 
 export default function WidgetApp() {
+  const brand = useBrand();
   const [isOpen, setIsOpen] = useState(false);
   const [panelState, setPanelState] = useState<PanelState>({ stage: 'auth' });
 
@@ -40,7 +42,7 @@ export default function WidgetApp() {
             <div style={styles.panelHeaderLeft}>
               <span style={{ fontSize: '18px' }}>⚡</span>
               <div>
-                <div style={styles.panelTitle}>Example Energy</div>
+                <div style={styles.panelTitle}>{brandTitle(brand)}</div>
                 {customerName && <div style={styles.panelMeta}>{customerName}</div>}
               </div>
             </div>
@@ -88,7 +90,7 @@ export default function WidgetApp() {
       <button
         style={{ ...styles.fab, ...(isOpen ? styles.fabOpen : {}) }}
         onClick={() => setIsOpen((o) => !o)}
-        aria-label={isOpen ? 'Close chat' : 'Open Example Energy chat'}
+        aria-label={isOpen ? 'Close chat' : `Open ${brand ? brand + ' ' : ''}chat`}
       >
         {isOpen ? '✕' : '⚡'}
       </button>

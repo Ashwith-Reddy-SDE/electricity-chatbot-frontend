@@ -7,6 +7,8 @@ function demoPagePlugin(): Plugin {
     name: 'demo-page',
     generateBundle() {
       const apiUrl = process.env.VITE_API_URL ?? '';
+      const brand = (process.env.VITE_BRAND_NAME ?? '').trim();
+      const heading = brand || 'Energy Chat Widget';
       this.emitFile({
         type: 'asset',
         fileName: 'index.html',
@@ -15,7 +17,7 @@ function demoPagePlugin(): Plugin {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example Energy – Chat Widget Demo</title>
+  <title>${heading} – Chat Widget Demo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -38,9 +40,9 @@ function demoPagePlugin(): Plugin {
 </head>
 <body>
   <div class="logo">⚡</div>
-  <h1>Example Energy</h1>
+  <h1>${heading}</h1>
   <p>Chat widget demo — click the button in the bottom-right corner to get started.</p>
-  <script src="./widget.js" data-api-url="${apiUrl}"></script>
+  <script src="./widget.js" data-api-url="${apiUrl}"${brand ? ` data-brand-name="${brand}"` : ''}></script>
 </body>
 </html>`,
       });

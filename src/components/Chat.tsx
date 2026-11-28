@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { AccountInfo, ChatMessage } from '../types';
 import MessageBubble from './MessageBubble';
 import { useApiUrl } from '../ApiContext';
+import { useBrand, brandTitle } from '../BrandContext';
 
 type Props =
   | { customerType: 'new'; account?: never; token?: never; onLogout?: () => void; embedded?: boolean }
@@ -17,12 +18,14 @@ const uid = () => String(++idCounter);
 
 export default function Chat({ customerType, account, token, onLogout, embedded = false }: Props) {
   const apiUrl = useApiUrl();
+  const brand = useBrand();
+  const assistantName = brand ? `${brand} assistant` : 'virtual assistant';
 
   const firstName = account ? account.customer_name.split(' ')[0] : null;
   const greeting =
     customerType === 'existing'
-      ? `Hi ${firstName}! I'm your Example Energy assistant. How can I help you today?`
-      : "Hi! I'm the Example Energy assistant. Ask me anything about our plans, rates, and how to get started.";
+      ? `Hi ${firstName}! I'm your ${assistantName}. How can I help you today?`
+      : `Hi! I'm the ${assistantName}. Ask me anything about our plans, rates, and how to get started.`;
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: uid(), role: 'assistant', content: greeting },
@@ -195,7 +198,7 @@ export default function Chat({ customerType, account, token, onLogout, embedded 
             <span style={styles.headerLogo}>⚡</span>
             <div>
               <div style={styles.headerName}>
-                {account ? account.customer_name : 'Example Energy'}
+                {account ? account.customer_name : brandTitle(brand)}
               </div>
               {account && (
                 <div style={styles.headerMeta}>

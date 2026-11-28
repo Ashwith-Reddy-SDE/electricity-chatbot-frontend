@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { AccountInfo } from '../types';
 import { useApiUrl } from '../ApiContext';
+import { useBrand } from '../BrandContext';
 
 interface Props {
   onAuth: (account: AccountInfo, token: string) => void;
@@ -12,6 +13,7 @@ interface Props {
 type IdentifierType = 'accountNumber' | 'ssn';
 
 export default function AuthGate({ onAuth, onSummaryLoaded, onNewCustomer, embedded = false }: Props) {
+  const brand = useBrand();
   const apiUrl = useApiUrl();
   const [customerType, setCustomerType] = useState<'existing' | 'new'>('existing');
   const [lastName, setLastName] = useState('');
@@ -86,7 +88,7 @@ export default function AuthGate({ onAuth, onSummaryLoaded, onNewCustomer, embed
         {!embedded && (
           <>
             <div style={styles.logo}>⚡</div>
-            <h1 style={styles.title}>Example Energy</h1>
+            {brand && <h1 style={styles.title}>{brand}</h1>}
             <p style={styles.subtitle}>Customer Support</p>
           </>
         )}
@@ -188,7 +190,7 @@ export default function AuthGate({ onAuth, onSummaryLoaded, onNewCustomer, embed
         ) : (
           <div style={styles.newCustomerPane}>
             <p style={styles.newCustomerText}>
-              Ask me anything about Example Energy plans, rates, and how to get started.
+              Ask me anything about {brand ? `${brand}'s` : 'our'} plans, rates, and how to get started.
             </p>
             <button style={styles.button} onClick={onNewCustomer}>
               Start Chat
